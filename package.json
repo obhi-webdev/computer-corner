@@ -1,1 +1,21 @@
-{"name":"computer-corner-mern","private":true,"scripts":{"dev":"concurrently -k \"npm --prefix server run dev\" \"npm --prefix client run dev\"","setup":"npm install && npm --prefix server install && npm --prefix client install","build":"npm --prefix client run build"},"devDependencies":{"concurrently":"^9.1.0"}}
+{
+  "name": "computer-corner-mern",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "setup": "npm install && npm --prefix server install && npm --prefix client install",
+    "build": "npm --prefix client ci && npm --prefix client run build",
+    "start": "node server/index.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.0",
+    "express": "^5.1.0",
+    "mongoose": "9.13.4"
+  }
+}
