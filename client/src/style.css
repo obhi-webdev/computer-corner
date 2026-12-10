@@ -1,0 +1,206 @@
+:root{font-family:Arial,Helvetica,sans-serif;color:#233650;background:#fff;font-size:14px}*{box-sizing:border-box}body{margin:0}header,nav,.footerbar{background:#233650;color:white}.header-inner{max-width:1240px;height:75px;margin:auto;display:flex;justify-content:space-between;align-items:stretch;border-bottom:2px solid white}.header-inner b,.header-inner span{display:flex;align-items:center;padding:0 24px}.header-inner b{font-size:22px;border-right:1px solid white}.header-inner span{background:white;color:#233650}nav{display:flex;padding:0 max(4%,calc((100% - 1240px)/2));overflow:auto;align-items:center}button{cursor:pointer;font:inherit}button:disabled{opacity:.5;cursor:wait}nav button{background:transparent;border:0;border-right:1px solid #617087;color:white;padding:18px 24px;white-space:nowrap;font-weight:600}nav small{margin-left:auto;padding:12px}main{max-width:1020px;width:calc(100% - 40px);margin:34px auto 80px;min-height:320px}.notice{font-size:12px;color:#64748b;margin-bottom:24px}.company-grid{display:grid;grid-template-columns:37% 37%;justify-content:space-between;gap:32px;padding:0 16px 16px}label{display:block;color:#858585;font-weight:400;line-height:1.5}input{display:block;width:100%;height:33px;border:1px solid #b7b7b7;border-radius:0;padding:5px 12px;color:#233650;font:700 14px Arial;background:white}input:focus{outline:1px solid #233650}.primary{background:#233650;color:white;border:0;border-radius:11px;padding:15px 25px;min-width:128px}.summary{display:grid;grid-template-columns:13% 20% 17% 14% 21% 15%;border-block:1px solid #b7b7b7;padding:12px 16px 20px;min-height:165px}.summary>div{padding-right:12px}.summary strong{display:block;line-height:1.5;overflow-wrap:anywhere}.insight{align-self:end;justify-self:end;width:110px;min-width:0;line-height:1.5;padding:15px;border-radius:18px}.applicant{display:grid;grid-template-columns:26% 21% 29% 24%;padding:11px 16px 15px;min-height:67px;border-bottom:1px solid #b7b7b7}.applicant>div,.applicant>label{padding-right:10px;min-width:0}.applicant input{border-color:transparent;padding:2px 0;height:26px}.applicant input:focus{border-color:#b7b7b7}.status{background:#e7c343;color:#233650;padding:3px 5px}.actions,.row-actions{display:flex;gap:8px;padding:5px 0}.actions button,.row-actions button,.saved button{border:1px solid #b7b7b7;background:white;color:#233650;padding:4px 8px;font-size:12px}h1{text-align:center;font-size:44px;margin:42px 0 80px}.empty,.saved{border-block:1px solid #b7b7b7;padding:20px 16px;color:#777}.saved{display:flex;justify-content:space-between;align-items:center}.footerbar{display:flex;justify-content:flex-end;padding:0 4%}.footerbar button{border:0;border-top:4px solid #559be9;background:transparent;color:#83b9f5;padding:10px}footer{padding:20px 4%;color:#64748b}footer h2{margin:0 0 8px;color:#233650}.error{color:#a21b1b}@media(max-width:768px){.company-grid{grid-template-columns:1fr 1fr;gap:22px}.summary{grid-template-columns:repeat(3,1fr);gap:18px}.applicant{grid-template-columns:1fr 1fr;gap:10px}h1{font-size:28px}.header-inner b{font-size:17px}}
+
+/* COMPUTER CORNER COMPACT UI V3 */
+
+main {
+    max-width: 982px;
+    width: calc(100% - 40px);
+    margin: 32px auto 65px;
+}
+
+.company-grid {
+    grid-template-columns: 38% 38%;
+    justify-content: space-between;
+    padding: 0 16px 15px;
+    column-gap: 24px;
+    row-gap: 30px;
+}
+
+.company-grid input {
+    height: 33px;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 0;
+}
+
+.company-grid .primary {
+    width: 128px;
+    height: 51px;
+    border-radius: 10px;
+}
+
+label {
+    color: #858585;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.summary {
+    grid-template-columns:
+        14% 21% 18% 14% 21% 12%;
+    min-height: 168px;
+    padding: 12px 28px 16px;
+    border-block: 1px solid #b7b7b7;
+}
+
+.summary strong {
+    font-size: 14px;
+    line-height: 1.45;
+    font-weight: 700;
+    margin-top: 3px;
+}
+
+.summary > div {
+    padding-right: 18px;
+}
+
+.insight {
+    width: 110px;
+    min-height: 96px;
+    border-radius: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.applicant {
+    display: grid;
+    grid-template-columns: 26% 21% 29% 24%;
+    padding: 11px 28px;
+    min-height: 67px;
+    align-items: start;
+    border-bottom: 1px solid #b7b7b7;
+    background: #ffffff;
+}
+
+.applicant label {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #858585;
+}
+
+.applicant strong,
+.applicant input {
+    color: #233650;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.applicant input {
+    height: 24px;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 0;
+    background: transparent;
+}
+
+.applicant input:focus {
+    border-color: #b7b7b7;
+    background: #f8fafc;
+}
+
+.status {
+    width: 100%;
+    min-height: 23px;
+    padding: 3px 6px;
+    border-radius: 0;
+    background: #e5c13b;
+    color: #233650;
+    font-size: 13px;
+    line-height: 17px;
+}
+
+.status.reviewed {
+    background: #438edb;
+    color: #ffffff;
+}
+
+.row-actions {
+    padding-top: 4px;
+    gap: 6px;
+}
+
+.row-actions button {
+    font-size: 11px;
+    padding: 2px 8px;
+}
+
+.actions {
+    padding: 5px 16px;
+}
+
+@media (max-width: 768px) {
+    main {
+        width: calc(100% - 24px);
+    }
+
+    .company-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        padding: 10px 4px 15px;
+    }
+
+    .summary {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        padding: 12px 8px;
+    }
+
+    .applicant {
+        grid-template-columns: 25% 20% 29% 26%;
+        padding: 10px 8px;
+    }
+
+    .applicant label,
+    .applicant strong,
+    .applicant input,
+    .status {
+        font-size: 11px;
+    }
+
+    .applicant > div,
+    .applicant > label {
+        padding-right: 6px;
+    }
+}
+
+
+
+/* PHASE 4 STATUS SYSTEM */
+
+select.status {
+    display: block;
+    width: 100%;
+    height: 25px;
+    padding: 2px 6px;
+    border: 0;
+    border-radius: 0;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.status-draft {
+    background: #e5c13b;
+    color: #233650;
+}
+
+.status-reviewed {
+    background: #438edb;
+    color: #ffffff;
+}
+
+.status-pending {
+    background: #e2e8f0;
+    color: #233650;
+}
+
+.status option {
+    background: #ffffff;
+    color: #233650;
+}
+
+.status:focus-visible {
+    outline: 2px solid #233650;
+    outline-offset: 2px;
+}

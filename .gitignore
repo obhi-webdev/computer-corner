@@ -1,0 +1,24 @@
+node_modules/
+.env
+dist/
+
+# Dependencies
+node_modules/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Production builds
+dist/
+
+# Backup files
+backups/
+*.backup
+*.backup-*
+*.v3-backup
+
+# System files
+.DS_Store
+*.log
