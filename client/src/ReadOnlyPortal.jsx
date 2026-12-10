@@ -16,8 +16,21 @@ export default function ReadOnlyPortal() {
 
     async function loadRecords() {
         try {
-            const response = await axios.get('/api/drafts');
-            setRecords(response.data);
+            const historyPage =
+                location.pathname === '/myrequests';
+
+            const response = await axios.get(
+                historyPage
+                    ? '/api/drafts'
+                    : '/api/active-draft'
+            );
+            setRecords(
+                historyPage
+                    ? response.data
+                    : response.data
+                        ? [response.data]
+                        : []
+            );
             setError('');
         } catch (e) {
             setError('Unable to load internal records.');
@@ -29,7 +42,7 @@ export default function ReadOnlyPortal() {
     useEffect(() => {
         loadRecords();
 
-        const timer = setInterval(loadRecords, 30000);
+        const timer = setInterval(loadRecords, 5000);
 
         return () => clearInterval(timer);
     }, []);
@@ -77,14 +90,11 @@ export default function ReadOnlyPortal() {
 
                 {!loading && !error && !records.length && (
                     <p className="empty">
-                        No saved internal requests.
+                        No active internal application available.
                     </p>
                 )}
 
-                {(location.pathname === '/myrequests'
-    ? records
-    : records.slice(0, 1)
-).map(d => (
+                {records.map(d => (
                     <article className="readonly-record" key={d._id}>
 
                         <div className="company-grid">

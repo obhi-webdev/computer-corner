@@ -61,6 +61,39 @@ useEffect(() => {
     }
 }, [draft._id]);
 
+
+const [activeDraftId,setActiveDraftId] = useState(null);
+
+useEffect(() => {
+    axios.get('/api/active-draft')
+        .then(r=>setActiveDraftId(r.data?._id || null))
+        .catch(()=>setError(
+            'Unable to load active application'
+        ));
+},[]);
+
+function activateDraft() {
+    if (!draft._id) {
+        setError('Save the application first.');
+        return;
+    }
+
+    if (!confirm(
+        'Display this saved application on the Home Page?'
+    )) return;
+
+    run(async()=>{
+        const response = await axios.post(
+            '/api/active-draft/' + draft._id,
+            {}
+        );
+
+        setActiveDraftId(
+            response.data.activeDraftId
+        );
+    });
+}
+
 async function run(fn){setBusy(true);setError('');try{await fn();await load();}catch(e){setError(e.response?.data?.message||e.message);}finally{setBusy(false);}}
 const info=()=>({company:draft.company,registration:draft.registration,tin:draft.tin});
 function edit(k,v){setDraft(d=>({...d,[k]:v}));}
@@ -73,7 +106,34 @@ function saveRow(a){run(async()=>{const r=await axios.patch(`${api}/${draft._id}
         externalSubmittedId:a.externalSubmittedId||'',
         status:a.status||'draft'
     });setDraft(d=>({...d,applicants:r.data.applicants}));});}
-return <><header><div className="header-inner"><b>Computer Corner</b><span>Internal workspace · Admin demo</span></div></header><nav>{[['home','Home page'],['application','Submission of request / Update request'],['requests','My requests'],['delivery','eDelivery']].map(([k,v])=><button key={k} onClick={()=>setPage(k)}>{v}</button>)}<small>ENG</small></nav><main><p className="notice">Independent internal application manager — not a government portal. No official submissions are made.</p>{error&&<p role="alert" className="error">{error}</p>}{page==='application'?<><div className="company-grid">{[['company','Company Name'],['registration','Registration number'],['tin','TIN']].map(([k,v])=><label key={k}>{v}<input value={draft[k]} onChange={e=>edit(k,e.target.value)}/></label>)}<div><label>New Visa D Application</label><button className="primary" disabled={busy} onClick={start}>Start</button></div></div><div className="actions"><button disabled={busy} onClick={()=>run(save)}>Save company</button><button disabled={busy} onClick={()=>{
+return <><header><div className="header-inner"><b>Computer Corner</b><span>Internal workspace · Admin demo</span></div></header><nav>{[['home','Home page'],['application','Submission of request / Update request'],['requests','My requests'],['delivery','eDelivery']].map(([k,v])=><button key={k} onClick={()=>setPage(k)}>{v}</button>)}<small>ENG</small></nav><main><p className="notice">Independent internal application manager — not a government portal. No official submissions are made.</p>{error&&<p role="alert" className="error">{error}</p>}{page==='application'?<><div className="company-grid">{[['company','Company Name'],['registration','Registration number'],['tin','TIN']].map(([k,v])=><label key={k}>{v}<input value={draft[k]} onChange={e=>edit(k,e.target.value)}/></label>)}<div><label>New Visa D Application</label><button className="primary" disabled={busy} onClick={start}>Start</button></div></div>
+<div className="active-application-toolbar">
+
+    <button
+        className="activate-btn"
+        disabled={
+            busy ||
+            !draft._id ||
+            draft._id === activeDraftId
+        }
+        onClick={activateDraft}
+    >
+        {draft._id && draft._id === activeDraftId
+            ? 'Currently Active Application'
+            : 'Set as Active Application'}
+    </button>
+
+    <a href="/" target="_blank" rel="noopener">
+        View Home Page
+    </a>
+
+    <small>
+        Only saved information appears on the Home Page.
+    </small>
+
+</div>
+
+<div className="actions"><button disabled={busy} onClick={()=>run(save)}>Save company</button><button disabled={busy} onClick={()=>{
     localStorage.removeItem('cc_active_draft_id');
     setDraft({...blank,applicants:[]});
 }}>New local draft</button></div><section className="summary">{[['Submitted ID','Not submitted'],['Closer request basis','Employment on the ground of an employment contract or another contract exercising workplace rights'],['Total number of individual request',draft.applicants.length],['Date and time',draft.createdAt?new Date(draft.createdAt).toLocaleString('en-GB'):'—'],['Submitted by',draft.company||'—']].map(([k,v])=><div key={k}><label>{k}</label><strong>{v}</strong></div>)}<button className="primary insight" onClick={()=>alert(`Local drafts: ${draft.applicants.length}\nNo official submission has been made.`)}>Insight into the request</button></section>{draft.applicants.map(a=><section className="applicant" key={a._id}><label>

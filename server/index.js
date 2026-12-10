@@ -279,6 +279,77 @@ app.use('/api', async (req,res,next) => {
 const field={type:String,trim:true,maxlength:200,default:''};
 const schema=new mongoose.Schema({company:field,registration:field,tin:field,applicants:[{localId:{type:String,required:true},name:field,visaId:field,externalSubmittedId:field,status:{type:String,enum:['draft','reviewed','pending'],default:'draft'}}]},{timestamps:true});
 const Draft=mongoose.model('Draft',schema);
+
+// ACTIVE_APPLICATION_SYNC_V1
+
+const portalSettingsSchema = new mongoose.Schema({
+    _id: String,
+    activeDraftId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'Draft',
+        default: null
+    }
+}, {
+    timestamps: true
+});
+
+const PortalSettings = mongoose.model(
+    'PortalSettings',
+    portalSettingsSchema
+);
+
+app.get('/api/active-draft', async (req,res) => {
+
+    const settings = await PortalSettings.findById(
+        'portal-settings'
+    );
+
+    if (!settings?.activeDraftId) {
+        return res.json(null);
+    }
+
+    const draft = await Draft.findById(
+        settings.activeDraftId
+    );
+
+    res.json(draft || null);
+});
+
+app.post('/api/active-draft/:id', async (req,res) => {
+
+    if (!sessionValid(req)) {
+        return res.status(403).json({
+            message:'Admin permission required'
+        });
+    }
+
+    if (!mongoose.isValidObjectId(req.params.id)) {
+        return res.status(400).json({
+            message:'Invalid application ID'
+        });
+    }
+
+    const draft = await Draft.findById(req.params.id);
+
+    if (!draft) {
+        return res.status(404).json({
+            message:'Application not found'
+        });
+    }
+
+    await PortalSettings.findOneAndUpdate(
+        {_id:'portal-settings'},
+        {$set:{activeDraftId:draft._id}},
+        {upsert:true,returnDocument:'after'}
+    );
+
+    res.json({
+        success:true,
+        activeDraftId:draft._id
+    });
+});
+
+
 const clean=v=>typeof v==='string'?v.trim().slice(0,200):'';
 app.get('/api/health',(_,res)=>res.json({ok:true}));
 app.get('/api/drafts',async(_,res)=>res.json(await Draft.find().sort({updatedAt:-1})));
